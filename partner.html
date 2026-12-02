@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enroll a Client — Lumina Credit Partners</title>
+<meta name="description" content="Lumina Credit partners: enroll a client in minutes. Free to your client, always.">
+<style>
+  :root{--teal:#0d3b3a;--teal-deep:#0a2e2d;--teal-mid:#12524c;--gold:#f6c453;--cream:#f0e3c8;--ink:#10201e;--paper:#f7f4ec;--line:#d8d2c2;--err:#b3261e}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55}
+  .wrap{max-width:620px;margin:0 auto;padding:28px 18px 56px}
+  .brand{display:flex;align-items:center;gap:10px;color:var(--teal-deep);font-weight:700;font-size:19px;text-decoration:none}
+  .brand .dot{width:12px;height:12px;border-radius:50%;background:var(--gold);display:inline-block}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px 24px;margin-top:20px;box-shadow:0 12px 32px rgba(10,46,45,.10)}
+  h1{font-size:27px;line-height:1.2;margin:0 0 8px;color:var(--teal-deep)}
+  h2{font-size:19px;margin:26px 0 4px;color:var(--teal-deep)}
+  .sub{margin:0 0 6px;color:#3c4a48}
+  label{display:block;font-weight:600;margin:18px 0 6px;color:var(--teal-deep)}
+  label:first-of-type{margin-top:0}
+  input[type=text],input[type=email],input[type=tel],select{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;font-size:16px;background:#fff;color:var(--ink)}
+  input:focus,select:focus{outline:2px solid var(--teal-mid);border-color:var(--teal-mid)}
+  .hint{font-size:13.5px;color:#5a6a68;margin-top:6px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:520px){.row{grid-template-columns:1fr}}
+  .disclosure{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:13.5px;color:#3c4a48;margin-top:22px}
+  .consent{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:14.5px}
+  .consent input{width:20px;height:20px;margin-top:2px;flex:none}
+  .btn{display:block;width:100%;margin-top:22px;padding:15px;border:0;border-radius:12px;background:var(--teal);color:#fff;font-size:17px;font-weight:700;cursor:pointer}
+  .btn:hover{background:var(--teal-mid)}
+  .btn:disabled{opacity:.6;cursor:wait}
+  .fineprint{font-size:12.5px;color:#6a7a78;margin-top:14px}
+  .error{display:none;background:#fdecea;border:1px solid #f3c1bd;color:var(--err);border-radius:10px;padding:11px 13px;margin-top:16px;font-size:14.5px}
+  .success{display:none;text-align:left}
+  .success .check{font-size:34px}
+  .success h2{color:var(--teal-deep);margin:6px 0 8px;font-size:24px}
+  .foot{margin-top:26px;font-size:12.5px;color:#6a7a78;text-align:center}
+  .foot a{color:var(--teal-mid)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="brand" href="/"><span class="dot"></span> Lumina Credit</a>
+
+  <div class="card" id="form-card">
+    <h1>Enroll a client.</h1>
+    <p class="sub">For Lumina Credit partners. Enroll a client in minutes &mdash; they get a plan and one next move at a time, and you get the readiness signal when they reach the Ready band. Lumina Credit is free to your client &mdash; they pay nothing, ever.</p>
+
+    <form id="partner-form" novalidate>
+      <h2>About you</h2>
+      <div class="row">
+        <div>
+          <label for="partner_name">Your name</label>
+          <input type="text" id="partner_name" name="partner_name" autocomplete="name" required>
+        </div>
+        <div>
+          <label for="partner_business">Business name</label>
+          <input type="text" id="partner_business" name="partner_business" autocomplete="organization">
+        </div>
+      </div>
+
+      <label for="partner_email">Your email</label>
+      <input type="email" id="partner_email" name="partner_email" autocomplete="email" placeholder="you@yourbusiness.com" required>
+      <div class="hint">Your readiness alerts for this client go to this email.</div>
+
+      <h2>Your client</h2>
+      <div class="row">
+        <div>
+          <label for="client_first_name">Client first name</label>
+          <input type="text" id="client_first_name" name="client_first_name" required>
+        </div>
+        <div>
+          <label for="client_last_name">Client last name</label>
+          <input type="text" id="client_last_name" name="client_last_name" required>
+        </div>
+      </div>
+
+      <label for="client_email">Client email</label>
+      <input type="email" id="client_email" name="client_email" placeholder="client@example.com" required>
+      <div class="hint">Their welcome message and personal access code go to this email &mdash; please double-check it with them.</div>
+
+      <label for="client_phone">Client mobile phone</label>
+      <input type="tel" id="client_phone" name="client_phone" placeholder="(555) 555-5555" required>
+
+      <label for="client_goal">What is your client working toward?</label>
+      <select id="client_goal" name="client_goal">
+        <option value="mortgage">Buy a home</option>
+        <option value="auto">Buy a car</option>
+        <option value="lease">Rent or lease a place</option>
+        <option value="build">Build credit</option>
+        <option value="other">Something else</option>
+      </select>
+
+      <div class="disclosure">
+        <strong>Plainly:</strong> Lumina Credit provides credit education and dispute-preparation tools. LuminaScore&trade; is a readiness estimate, not a credit score, and no result or score increase is guaranteed &mdash; lenders make their own decisions. Partners never see a client&rsquo;s full credit report. If dispute letters are prepared, they are sent by certified mail and the client covers the postage.
+      </div>
+
+      <label class="consent">
+        <input type="checkbox" id="consent" required>
+        <span>My client has agreed to be enrolled in Lumina Credit for free, and to be contacted by email and text about their account, their plan, and their progress.</span>
+      </label>
+
+      <div class="error" id="error"></div>
+      <button class="btn" id="submit-btn" type="submit">Enroll My Client</button>
+      <p class="fineprint">Not a partner yet? <a href="https://buy.stripe.com/dRm9AT9LY67vc9e4zqcs800">Become a Founding Partner &mdash; $149/mo, locked</a>. Questions? <a href="mailto:admin@getluminacredit.com">admin@getluminacredit.com</a></p>
+    </form>
+  </div>
+
+  <div class="card success" id="success-card">
+    <div class="check">&#9989;</div>
+    <h2 id="success-title">Client enrolled.</h2>
+    <p id="success-body">We&rsquo;ve got everything. <strong id="success-client"></strong>&rsquo;s welcome email &mdash; with their personal access code and exactly how to send us their credit report &mdash; is on its way to <strong id="success-email"></strong> shortly. You&rsquo;ll get the readiness signal at your email when they reach the Ready band.</p>
+  </div>
+
+  <p class="foot">Lumina Credit &middot; A NovaStar AI Solutions platform &middot; <a href="/">getluminacredit.com</a></p>
+</div>
+
+<script>
+(function () {
+  var form = document.getElementById("partner-form");
+  var btn = document.getElementById("submit-btn");
+  var err = document.getElementById("error");
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    err.style.display = "none";
+    var payload = {
+      mode: "partner",
+      partner_name: document.getElementById("partner_name").value.trim(),
+      partner_business: document.getElementById("partner_business").value.trim(),
+      partner_email: document.getElementById("partner_email").value.trim(),
+      client_first_name: document.getElementById("client_first_name").value.trim(),
+      client_last_name: document.getElementById("client_last_name").value.trim(),
+      client_email: document.getElementById("client_email").value.trim(),
+      client_phone: document.getElementById("client_phone").value.trim(),
+      client_goal: document.getElementById("client_goal").value,
+      consent: document.getElementById("consent").checked
+    };
+    btn.disabled = true;
+    btn.textContent = "Enrolling your client…";
+    fetch("https://luna-live-token.netlify.app/api/door", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    }).then(function (res) {
+      return res.json().then(function (data) { return { res: res, data: data }; });
+    }).then(function (out) {
+      if (out.res.ok && out.data.ok) {
+        document.getElementById("success-title").textContent = "Client enrolled, " + (out.data.first_name || "partner") + ".";
+        document.getElementById("success-client").textContent = payload.client_first_name;
+        document.getElementById("success-email").textContent = payload.client_email;
+        document.getElementById("form-card").style.display = "none";
+        document.getElementById("success-card").style.display = "block";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        err.textContent = (out.data && out.data.error) || "Something went wrong. Please try again.";
+        err.style.display = "block";
+        btn.disabled = false;
+        btn.textContent = "Enroll My Client";
+      }
+    }).catch(function () {
+      err.textContent = "We could not reach the enrollment just now. Please try again in a minute — or email admin@getluminacredit.com and we will enroll your client directly.";
+      err.style.display = "block";
+      btn.disabled = false;
+      btn.textContent = "Enroll My Client";
+    });
+  });
+})();
+</script>
+</body>
+</html>

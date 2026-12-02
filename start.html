@@ -177,6 +177,9 @@
     showReturn();
   }
 
+  // Homepage "Sign In" lands here with ?mode=return — open on the returning tab.
+  if (params.get("mode") === "return") showReturn();
+
   var returnForm = document.getElementById("return-form");
   var returnBtn = document.getElementById("return-btn");
   var returnErr = document.getElementById("return-error");

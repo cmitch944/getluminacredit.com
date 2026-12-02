@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partner Sign In — Lumina Credit</title>
+<meta name="description" content="Lumina Credit partners: sign in to get your client pipeline — stages, readiness, and next moves.">
+<style>
+  :root{--teal:#0d3b3a;--teal-deep:#0a2e2d;--teal-mid:#12524c;--gold:#f6c453;--cream:#f0e3c8;--ink:#10201e;--paper:#f7f4ec;--line:#d8d2c2;--err:#b3261e}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55}
+  .wrap{max-width:620px;margin:0 auto;padding:28px 18px 56px}
+  .brand{display:flex;align-items:center;gap:10px;color:var(--teal-deep);font-weight:700;font-size:19px;text-decoration:none}
+  .brand .dot{width:12px;height:12px;border-radius:50%;background:var(--gold);display:inline-block}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px 24px;margin-top:20px;box-shadow:0 12px 32px rgba(10,46,45,.10)}
+  h1{font-size:27px;line-height:1.2;margin:0 0 8px;color:var(--teal-deep)}
+  .sub{margin:0 0 6px;color:#3c4a48}
+  label{display:block;font-weight:600;margin:18px 0 6px;color:var(--teal-deep)}
+  label:first-of-type{margin-top:0}
+  input[type=text],input[type=email]{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;font-size:16px;background:#fff;color:var(--ink)}
+  input:focus{outline:2px solid var(--teal-mid);border-color:var(--teal-mid)}
+  .hint{font-size:13.5px;color:#5a6a68;margin-top:6px}
+  .filled-note{display:none;background:#e9f5ee;border:1px solid #bfe3cd;color:#14532d;border-radius:10px;padding:9px 12px;font-size:14px;margin-top:8px}
+  .btn{display:block;width:100%;margin-top:22px;padding:15px;border:0;border-radius:12px;background:var(--teal);color:#fff;font-size:17px;font-weight:700;cursor:pointer}
+  .btn:hover{background:var(--teal-mid)}
+  .btn:disabled{opacity:.6;cursor:wait}
+  .fineprint{font-size:12.5px;color:#6a7a78;margin-top:14px}
+  .error{display:none;background:#fdecea;border:1px solid #f3c1bd;color:var(--err);border-radius:10px;padding:11px 13px;margin-top:16px;font-size:14.5px}
+  .success{display:none;text-align:left}
+  .success .check{font-size:34px}
+  .success h2{color:var(--teal-deep);margin:6px 0 8px;font-size:24px}
+  .foot{margin-top:26px;font-size:12.5px;color:#6a7a78;text-align:center}
+  .foot a{color:var(--teal-mid)}
+    .luna-badge{color:var(--teal-mid);font-size:12px;letter-spacing:.04em;text-transform:uppercase;font-weight:700}
+  .luna-title{margin:10px 0 4px;font-size:24px;line-height:1.2;color:var(--teal-deep)}
+  .luna-sub{margin:0 0 14px;color:#3c4a48;font-size:15px;line-height:1.45}
+  .llc-stage{position:relative;border-radius:12px;overflow:hidden;background:#060d18;aspect-ratio:16/9}
+  .llc-stage video{width:100%;height:100%;object-fit:cover;display:block;background:#060d18}
+  .llc-live{position:absolute;top:10px;left:10px;display:none;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(6,13,24,.75);color:#fff;font-size:12px}
+  .llc-dot{width:8px;height:8px;border-radius:50%;background:#ff4d4d}
+  .llc-status{margin:12px 2px 0;font-size:14px;color:#3c4a48;min-height:20px}
+  .llc-actions{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+  .llc-btn{appearance:none;border:0;border-radius:10px;padding:12px 18px;font-size:15px;font-weight:600;cursor:pointer}
+  .llc-btn[disabled]{opacity:.55;cursor:default}
+  .llc-start{background:var(--teal);color:#fff}
+  .llc-end{background:#3a4a5f;color:#fff;display:none}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="brand" href="/"><span class="dot"></span> Lumina Credit</a>
+
+  <div class="card" id="form-card">
+    <h1>Partner sign in.</h1>
+    <p class="sub">Partners, this is your door. Enter the email on your partner account and your partner access code, and we&rsquo;ll email you your pipeline &mdash; every client&rsquo;s stage, readiness, and next move. Progress only: your clients&rsquo; full credit reports are never shown, to anyone.</p>
+
+    <form id="partner-login-form" novalidate>
+      <label for="email">Your partner email</label>
+      <input type="email" id="email" name="email" autocomplete="email" placeholder="you@yourbusiness.com" required>
+
+      <label for="access_code">Your partner access code</label>
+      <input type="text" id="access_code" name="access_code" placeholder="PC-XXXX-XXXX" autocomplete="off" required>
+      <div class="filled-note" id="filled-note">&#10003; Your code is filled in from the link you tapped &mdash; you&rsquo;re in the right place.</div>
+      <div class="hint">It&rsquo;s in the email we sent when your partner account was set up. Lost it? Email <a href="mailto:admin@getluminacredit.com">admin@getluminacredit.com</a> and we&rsquo;ll resend it.</div>
+
+      <div class="error" id="error"></div>
+      <button class="btn" id="submit-btn" type="submit">Email Me My Pipeline</button>
+      <p class="fineprint">Not a partner yet? <a href="https://buy.stripe.com/dRm9AT9LY67vc9e4zqcs800">Become a Founding Partner &mdash; $149/mo, locked</a> &middot; <a href="/partner.html">Enroll a client</a></p>
+    </form>
+  </div>
+
+  <div class="card success" id="success-card">
+    <div class="check">&#9989;</div>
+    <h2>On its way.</h2>
+    <p>If that email and access code match a partner account, your pipeline is being pulled up now. Watch <strong id="success-email"></strong> &mdash; a message from Luna with your clients&rsquo; stages, readiness, and next moves is on its way shortly. If it&rsquo;s not there within the hour, check your spam folder, or email <a href="mailto:admin@getluminacredit.com">admin@getluminacredit.com</a>.</p>
+  </div>
+
+    <div class="card">
+    <span class="luna-badge">Luna Live&trade;</span>
+    <h2 class="luna-title">Questions about your pipeline? Talk to Luna live.</h2>
+    <p class="luna-sub">She'll walk you through how partner enrollment works, what your client experiences, and what it costs — live on video, right now.</p>
+    <div class="llc-stage">
+      <video id="llc-video" autoplay playsinline></video>
+      <span class="llc-live" id="llc-live"><span class="llc-dot"></span>Live</span>
+    </div>
+    <p class="llc-status" id="llc-status">Ready — tap Start live video to talk to Luna.</p>
+    <div class="llc-actions">
+      <button type="button" class="llc-btn llc-start" id="llc-start">Start live video with Luna</button>
+      <button type="button" class="llc-btn llc-end" id="llc-end">End call</button>
+    </div>
+  </div>
+
+<script type="module">
+    // ===== Luna for Lumina Credit widget =====
+    const TOKEN_ENDPOINT = "https://luna-live-token.netlify.app/api/token?p=credit";
+
+    const startBtn = document.getElementById("llc-start");
+    const endBtn = document.getElementById("llc-end");
+    const statusEl = document.getElementById("llc-status");
+    const liveEl = document.getElementById("llc-live");
+    let anamClient = null;
+
+    function setStatus(message) { statusEl.textContent = message; }
+
+    function setLiveUI(live) {
+      liveEl.style.display = live ? "inline-flex" : "none";
+      endBtn.style.display = live ? "inline-block" : "none";
+      startBtn.style.display = live ? "none" : "inline-block";
+    }
+
+    async function startChat() {
+      startBtn.disabled = true;
+      try {
+        setStatus("One moment — Luna needs your microphone. Please tap Allow when your browser asks.");
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          try {
+            const micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            micStream.getTracks().forEach(function (t) { t.stop(); });
+          } catch (micErr) {
+            setStatus("Luna needs microphone access to talk with you. Please allow it in your browser, then tap Start again.");
+            return;
+          }
+          await new Promise(function (resolve) { setTimeout(resolve, 1000); });
+        }
+        setStatus("Connecting…");
+        const response = await fetch(TOKEN_ENDPOINT, { method: "POST" });
+        if (!response.ok) throw new Error("token endpoint returned " + response.status);
+        const { sessionToken, greeting } = await response.json();
+        if (!sessionToken) throw new Error("no session token returned");
+
+        setStatus("Connecting to Luna…");
+        const { createClient } = await import("https://esm.sh/@anam-ai/js-sdk@latest");
+        anamClient = createClient(sessionToken);
+        await anamClient.streamToVideoElement("llc-video");
+        setLiveUI(true);
+        // Let the audio path settle (mic live, output stable) before Luna
+        // speaks, so her greeting never clips while the mic is opening.
+        if (greeting) {
+          await new Promise(function (resolve) { setTimeout(resolve, 1500); });
+          try { await anamClient.talk(greeting); } catch (talkErr) { /* Luna can still answer when the visitor speaks */ }
+        }
+        setStatus("Live — speak to Luna. She can explain how partner enrollment works and answer your questions.");
+      } catch (err) {
+        anamClient = null;
+        setLiveUI(false);
+        const msg = err && err.message ? err.message : "";
+        if (/concurren/i.test(msg)) {
+          setStatus("Luna is just wrapping up another conversation — please wait a minute and tap Start again. Or email admin@getluminacredit.com any time.");
+        } else {
+          setStatus("Luna couldn't connect just now. Please try again, or email admin@getluminacredit.com any time.");
+        }
+      } finally {
+        startBtn.disabled = false;
+      }
+    }
+
+    function stopChat() {
+      if (anamClient) {
+        try { anamClient.stopStreaming(); } catch (e) { /* already stopped */ }
+        anamClient = null;
+      }
+      setLiveUI(false);
+      setStatus("Session ended — thanks for talking with Luna. The form above and admin@getluminacredit.com reach us any time.");
+    }
+
+    startBtn.addEventListener("click", startChat);
+    endBtn.addEventListener("click", stopChat);
+  </script>
+
+
+  <p class="foot">Lumina Credit &middot; A NovaStar AI Solutions platform &middot; <a href="/">getluminacredit.com</a></p>
+</div>
+
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var access = params.get("access") || params.get("code") || "";
+  if (access) {
+    document.getElementById("access_code").value = access.toUpperCase();
+    document.getElementById("filled-note").style.display = "block";
+  }
+
+  var form = document.getElementById("partner-login-form");
+  var btn = document.getElementById("submit-btn");
+  var err = document.getElementById("error");
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    err.style.display = "none";
+    var payload = {
+      mode: "partner-login",
+      email: document.getElementById("email").value.trim(),
+      access_code: document.getElementById("access_code").value.trim()
+    };
+    btn.disabled = true;
+    btn.textContent = "Pulling up your pipeline…";
+    fetch("https://luna-live-token.netlify.app/api/door", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    }).then(function (res) {
+      return res.json().then(function (data) { return { res: res, data: data }; });
+    }).then(function (out) {
+      if (out.res.ok && out.data.ok) {
+        document.getElementById("success-email").textContent = payload.email;
+        document.getElementById("form-card").style.display = "none";
+        document.getElementById("success-card").style.display = "block";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        err.textContent = (out.data && out.data.error) || "Something went wrong. Please try again.";
+        err.style.display = "block";
+        btn.disabled = false;
+        btn.textContent = "Email Me My Pipeline";
+      }
+    }).catch(function () {
+      err.textContent = "We could not reach the sign-in just now. Please try again in a minute — or email admin@getluminacredit.com and we will send your pipeline directly.";
+      err.style.display = "block";
+      btn.disabled = false;
+      btn.textContent = "Email Me My Pipeline";
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start Free — Lumina Credit</title>
+<meta name="description" content="Invited to Lumina Credit? Enter your invite code and start free. You pay nothing, ever.">
+<style>
+  :root{--teal:#0d3b3a;--teal-deep:#0a2e2d;--teal-mid:#12524c;--gold:#f6c453;--cream:#f0e3c8;--ink:#10201e;--paper:#f7f4ec;--line:#d8d2c2;--err:#b3261e}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55}
+  .wrap{max-width:620px;margin:0 auto;padding:28px 18px 56px}
+  .brand{display:flex;align-items:center;gap:10px;color:var(--teal-deep);font-weight:700;font-size:19px;text-decoration:none}
+  .brand .dot{width:12px;height:12px;border-radius:50%;background:var(--gold);display:inline-block}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px 24px;margin-top:20px;box-shadow:0 12px 32px rgba(10,46,45,.10)}
+  h1{font-size:27px;line-height:1.2;margin:0 0 8px;color:var(--teal-deep)}
+  .sub{margin:0 0 22px;color:#3c4a48}
+  label{display:block;font-weight:600;margin:18px 0 6px;color:var(--teal-deep)}
+  label:first-of-type{margin-top:0}
+  input[type=text],input[type=email],input[type=tel],select{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;font-size:16px;background:#fff;color:var(--ink)}
+  input:focus,select:focus{outline:2px solid var(--teal-mid);border-color:var(--teal-mid)}
+  #invite_code{text-transform:uppercase;letter-spacing:.06em;font-weight:700;font-size:18px;border-color:var(--gold);background:#fffdf4}
+  .hint{font-size:13.5px;color:#5a6a68;margin-top:6px}
+  .filled-note{display:none;background:#eafaf5;border:1px solid #cfe9e1;color:var(--teal-mid);border-radius:10px;padding:9px 12px;font-size:14px;margin-top:8px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:520px){.row{grid-template-columns:1fr}}
+  .disclosure{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:13.5px;color:#3c4a48;margin-top:22px}
+  .consent{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:14.5px}
+  .consent input{width:20px;height:20px;margin-top:2px;flex:none}
+  .btn{display:block;width:100%;margin-top:22px;padding:15px;border:0;border-radius:12px;background:var(--teal);color:#fff;font-size:17px;font-weight:700;cursor:pointer}
+  .btn:hover{background:var(--teal-mid)}
+  .btn:disabled{opacity:.6;cursor:wait}
+  .fineprint{font-size:12.5px;color:#6a7a78;margin-top:14px}
+  .error{display:none;background:#fdecea;border:1px solid #f3c1bd;color:var(--err);border-radius:10px;padding:11px 13px;margin-top:16px;font-size:14.5px}
+  .success{display:none;text-align:left}
+  .success .check{font-size:34px}
+  .success h2{color:var(--teal-deep);margin:6px 0 8px;font-size:24px}
+  .foot{margin-top:26px;font-size:12.5px;color:#6a7a78;text-align:center}
+  .foot a{color:var(--teal-mid)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="brand" href="/"><span class="dot"></span> Lumina Credit</a>
+
+  <div class="card" id="form-card">
+    <h1>You&rsquo;re invited. Start free.</h1>
+    <p class="sub">Clay Mitchell invited you to Lumina Credit — the credit-readiness platform that turns a &ldquo;not yet&rdquo; into a plan. It costs you nothing, ever. Enter your invite code and a few details, and we&rsquo;ll set up your account.</p>
+
+    <form id="door-form" novalidate>
+      <label for="invite_code">Your invite code</label>
+      <input type="text" id="invite_code" name="invite_code" autocomplete="off" autocapitalize="characters" placeholder="INV-XXXX-XXXX" required>
+      <div class="filled-note" id="filled-note">&#10003; Your code is filled in from the link you tapped — you&rsquo;re in the right place.</div>
+      <div class="hint" id="code-hint">It&rsquo;s in the message Clay sent you, and it looks like INV-XXXX-XXXX. One code works for one person.</div>
+
+      <div class="row">
+        <div>
+          <label for="first_name">First name</label>
+          <input type="text" id="first_name" name="first_name" autocomplete="given-name" required>
+        </div>
+        <div>
+          <label for="last_name">Last name</label>
+          <input type="text" id="last_name" name="last_name" autocomplete="family-name" required>
+        </div>
+      </div>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+      <div class="hint">Your welcome message and your personal access code go to this email — please double-check it.</div>
+
+      <label for="phone">Mobile phone</label>
+      <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="(555) 555-5555" required>
+
+      <label for="goal">What are you working toward?</label>
+      <select id="goal" name="goal">
+        <option value="mortgage">Buy a home</option>
+        <option value="auto">Buy a car</option>
+        <option value="lease">Rent or lease a place</option>
+        <option value="build">Build my credit</option>
+        <option value="other">Something else</option>
+      </select>
+
+      <div class="disclosure">
+        <strong>Before you start, plainly:</strong> Lumina Credit is free to you — you pay nothing, ever, and there are no fees of any kind. We provide credit education and dispute-preparation tools; LuminaScore&trade; is a readiness estimate based on your file, not a credit score, and no result or score increase is guaranteed — lenders make their own decisions. You can always dispute inaccurate information with the credit bureaus yourself, for free, at <a href="https://www.annualcreditreport.com" target="_blank" rel="noopener">annualcreditreport.com</a>. If dispute letters are prepared for you, they are sent by certified mail and you cover the postage.
+      </div>
+
+      <label class="consent">
+        <input type="checkbox" id="consent" required>
+        <span>Set up my free Lumina Credit account, and contact me by email and text about my account, my plan, and my progress.</span>
+      </label>
+
+      <div class="error" id="error"></div>
+      <button class="btn" id="submit-btn" type="submit">Start Free &mdash; Build My Readiness</button>
+      <p class="fineprint">This door is by invitation. If the code doesn&rsquo;t match an open invitation, no account is opened — we&rsquo;ll reach out by email instead. Questions? <a href="mailto:admin@getluminacredit.com">admin@getluminacredit.com</a></p>
+    </form>
+  </div>
+
+  <div class="card success" id="success-card">
+    <div class="check">&#9989;</div>
+    <h2 id="success-title">You&rsquo;re in.</h2>
+    <p id="success-body">We&rsquo;ve got everything. Your welcome email — with your personal access code and exactly how to send us your credit report, which is the next step — is on its way to <strong id="success-email"></strong> shortly. If it&rsquo;s not there within the hour, check your spam folder, or email <a href="mailto:admin@getluminacredit.com">admin@getluminacredit.com</a> and we&rsquo;ll sort it out.</p>
+  </div>
+
+  <p class="foot">Lumina Credit &middot; A NovaStar AI Solutions platform &middot; <a href="/">getluminacredit.com</a></p>
+</div>
+
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var code = params.get("invite") || params.get("code") || "";
+  if (!code && window.location.hash) {
+    var m = window.location.hash.match(/INV-[A-Za-z0-9]{4}-[A-Za-z0-9]{4}/i);
+    if (m) code = m[0];
+  }
+  var codeInput = document.getElementById("invite_code");
+  if (code) {
+    codeInput.value = code.toUpperCase();
+    document.getElementById("filled-note").style.display = "block";
+    document.getElementById("code-hint").style.display = "none";
+  }
+
+  var form = document.getElementById("door-form");
+  var btn = document.getElementById("submit-btn");
+  var err = document.getElementById("error");
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    err.style.display = "none";
+    var payload = {
+      invite_code: codeInput.value.trim(),
+      first_name: document.getElementById("first_name").value.trim(),
+      last_name: document.getElementById("last_name").value.trim(),
+      email: document.getElementById("email").value.trim(),
+      phone: document.getElementById("phone").value.trim(),
+      goal: document.getElementById("goal").value,
+      consent: document.getElementById("consent").checked
+    };
+    btn.disabled = true;
+    btn.textContent = "Setting up your account…";
+    fetch("https://luna-live-token.netlify.app/api/door", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    }).then(function (res) {
+      return res.json().then(function (data) { return { res: res, data: data }; });
+    }).then(function (out) {
+      if (out.res.ok && out.data.ok) {
+        document.getElementById("success-title").textContent = "You’re in, " + (out.data.first_name || "friend") + ".";
+        document.getElementById("success-email").textContent = payload.email;
+        document.getElementById("form-card").style.display = "none";
+        document.getElementById("success-card").style.display = "block";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        err.textContent = (out.data && out.data.error) || "Something went wrong. Please try again.";
+        err.style.display = "block";
+        btn.disabled = false;
+        btn.textContent = "Start Free — Build My Readiness";
+      }
+    }).catch(function () {
+      err.textContent = "We could not reach the signup just now. Please try again in a minute — or email admin@getluminacredit.com and we will set you up directly.";
+      err.style.display = "block";
+      btn.disabled = false;
+      btn.textContent = "Start Free — Build My Readiness";
+    });
+  });
+})();
+</script>
+</body>
+</html>

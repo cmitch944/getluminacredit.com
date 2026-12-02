@@ -36,6 +36,20 @@
   .success h2{color:var(--teal-deep);margin:6px 0 8px;font-size:24px}
   .foot{margin-top:26px;font-size:12.5px;color:#6a7a78;text-align:center}
   .foot a{color:var(--teal-mid)}
+
+  .luna-badge{color:var(--teal-mid);font-size:12px;letter-spacing:.04em;text-transform:uppercase;font-weight:700}
+  .luna-title{margin:10px 0 4px;font-size:24px;line-height:1.2;color:var(--teal-deep)}
+  .luna-sub{margin:0 0 14px;color:#3c4a48;font-size:15px;line-height:1.45}
+  .llc-stage{position:relative;border-radius:12px;overflow:hidden;background:#060d18;aspect-ratio:16/9}
+  .llc-stage video{width:100%;height:100%;object-fit:cover;display:block;background:#060d18}
+  .llc-live{position:absolute;top:10px;left:10px;display:none;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(6,13,24,.75);color:#fff;font-size:12px}
+  .llc-dot{width:8px;height:8px;border-radius:50%;background:#ff4d4d}
+  .llc-status{margin:12px 2px 0;font-size:14px;color:#3c4a48;min-height:20px}
+  .llc-actions{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+  .llc-btn{appearance:none;border:0;border-radius:10px;padding:12px 18px;font-size:15px;font-weight:600;cursor:pointer}
+  .llc-btn[disabled]{opacity:.55;cursor:default}
+  .llc-start{background:var(--teal);color:#fff}
+  .llc-end{background:#3a4a5f;color:#fff;display:none}
 </style>
 </head>
 <body>
@@ -112,6 +126,98 @@
     <p id="success-body">We&rsquo;ve got everything. <strong id="success-client"></strong>&rsquo;s welcome email &mdash; with their personal access code and exactly how to send us their credit report &mdash; is on its way to <strong id="success-email"></strong> shortly. You&rsquo;ll get the readiness signal at your email when they reach the Ready band.</p>
   </div>
 
+
+  <div class="card">
+    <span class="luna-badge">Luna Live&trade;</span>
+    <h2 class="luna-title">Questions about enrolling clients? Talk to Luna live.</h2>
+    <p class="luna-sub">She'll walk you through how partner enrollment works, what your client experiences, and what it costs — live on video, right now.</p>
+    <div class="llc-stage">
+      <video id="llc-video" autoplay playsinline></video>
+      <span class="llc-live" id="llc-live"><span class="llc-dot"></span>Live</span>
+    </div>
+    <p class="llc-status" id="llc-status">Ready — tap Start live video to talk to Luna.</p>
+    <div class="llc-actions">
+      <button type="button" class="llc-btn llc-start" id="llc-start">Start live video with Luna</button>
+      <button type="button" class="llc-btn llc-end" id="llc-end">End call</button>
+    </div>
+  </div>
+
+<script type="module">
+    // ===== Luna for Lumina Credit widget =====
+    const TOKEN_ENDPOINT = "https://luna-live-token.netlify.app/api/token?p=credit";
+
+    const startBtn = document.getElementById("llc-start");
+    const endBtn = document.getElementById("llc-end");
+    const statusEl = document.getElementById("llc-status");
+    const liveEl = document.getElementById("llc-live");
+    let anamClient = null;
+
+    function setStatus(message) { statusEl.textContent = message; }
+
+    function setLiveUI(live) {
+      liveEl.style.display = live ? "inline-flex" : "none";
+      endBtn.style.display = live ? "inline-block" : "none";
+      startBtn.style.display = live ? "none" : "inline-block";
+    }
+
+    async function startChat() {
+      startBtn.disabled = true;
+      try {
+        setStatus("One moment — Luna needs your microphone. Please tap Allow when your browser asks.");
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          try {
+            const micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            micStream.getTracks().forEach(function (t) { t.stop(); });
+          } catch (micErr) {
+            setStatus("Luna needs microphone access to talk with you. Please allow it in your browser, then tap Start again.");
+            return;
+          }
+          await new Promise(function (resolve) { setTimeout(resolve, 1000); });
+        }
+        setStatus("Connecting…");
+        const response = await fetch(TOKEN_ENDPOINT, { method: "POST" });
+        if (!response.ok) throw new Error("token endpoint returned " + response.status);
+        const { sessionToken, greeting } = await response.json();
+        if (!sessionToken) throw new Error("no session token returned");
+
+        setStatus("Connecting to Luna…");
+        const { createClient } = await import("https://esm.sh/@anam-ai/js-sdk@latest");
+        anamClient = createClient(sessionToken);
+        await anamClient.streamToVideoElement("llc-video");
+        setLiveUI(true);
+        // Let the audio path settle (mic live, output stable) before Luna
+        // speaks, so her greeting never clips while the mic is opening.
+        if (greeting) {
+          await new Promise(function (resolve) { setTimeout(resolve, 1500); });
+          try { await anamClient.talk(greeting); } catch (talkErr) { /* Luna can still answer when the visitor speaks */ }
+        }
+        setStatus("Live — speak to Luna. She can explain how partner enrollment works and answer your questions.");
+      } catch (err) {
+        anamClient = null;
+        setLiveUI(false);
+        const msg = err && err.message ? err.message : "";
+        if (/concurren/i.test(msg)) {
+          setStatus("Luna is just wrapping up another conversation — please wait a minute and tap Start again. Or email admin@getluminacredit.com any time.");
+        } else {
+          setStatus("Luna couldn't connect just now. Please try again, or email admin@getluminacredit.com any time.");
+        }
+      } finally {
+        startBtn.disabled = false;
+      }
+    }
+
+    function stopChat() {
+      if (anamClient) {
+        try { anamClient.stopStreaming(); } catch (e) { /* already stopped */ }
+        anamClient = null;
+      }
+      setLiveUI(false);
+      setStatus("Session ended — thanks for talking with Luna. The form above and admin@getluminacredit.com reach us any time.");
+    }
+
+    startBtn.addEventListener("click", startChat);
+    endBtn.addEventListener("click", stopChat);
+  </script>
   <p class="foot">Lumina Credit &middot; A NovaStar AI Solutions platform &middot; <a href="/">getluminacredit.com</a></p>
 </div>
 

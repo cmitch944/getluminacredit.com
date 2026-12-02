@@ -37,11 +37,20 @@
   .success h2{color:var(--teal-deep);margin:6px 0 8px;font-size:24px}
   .foot{margin-top:26px;font-size:12.5px;color:#6a7a78;text-align:center}
   .foot a{color:var(--teal-mid)}
+  .switcher{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+  .switcher button{padding:13px 10px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--teal-deep);font-size:15.5px;font-weight:700;cursor:pointer}
+  .switcher button.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+  #access_code{text-transform:uppercase;letter-spacing:.06em;font-weight:700;font-size:18px;border-color:var(--gold);background:#fffdf4}
 </style>
 </head>
 <body>
 <div class="wrap">
   <a class="brand" href="/"><span class="dot"></span> Lumina Credit</a>
+
+  <div class="switcher">
+    <button type="button" id="tab-new" class="active">I&rsquo;m new &mdash; I have an invite</button>
+    <button type="button" id="tab-return">I already have an account</button>
+  </div>
 
   <div class="card" id="form-card">
     <h1>You&rsquo;re invited. Start free.</h1>
@@ -95,6 +104,30 @@
     </form>
   </div>
 
+  <div class="card" id="return-card" style="display:none">
+    <h1>Welcome back.</h1>
+    <p class="sub">Enter the email you signed up with and your personal access code &mdash; it&rsquo;s in your welcome email, and it looks like LC-XXXX-XXXX. We&rsquo;ll pull up your file and email you right back with your status and your next step. That&rsquo;s also how you send us your credit report: we&rsquo;ll tell you exactly where to send it.</p>
+
+    <form id="return-form" novalidate>
+      <label for="return_email">Email</label>
+      <input type="email" id="return_email" name="return_email" autocomplete="email" placeholder="you@example.com" required>
+
+      <label for="access_code">Your access code</label>
+      <input type="text" id="access_code" name="access_code" autocomplete="off" autocapitalize="characters" placeholder="LC-XXXX-XXXX" required>
+      <div class="filled-note" id="return-filled-note">&#10003; Your code is filled in from the link you tapped &mdash; you&rsquo;re in the right place.</div>
+
+      <div class="error" id="return-error"></div>
+      <button class="btn" id="return-btn" type="submit">Open My File</button>
+      <p class="fineprint">Lost your code? Email <a href="mailto:admin@getluminacredit.com">admin@getluminacredit.com</a> and we&rsquo;ll send it again.</p>
+    </form>
+  </div>
+
+  <div class="card success" id="return-success-card">
+    <div class="check">&#9989;</div>
+    <h2>We&rsquo;ve got it.</h2>
+    <p>Your file is being pulled up now. Watch <strong id="return-success-email"></strong> &mdash; a message from us with your status and your next step is on its way shortly. If it&rsquo;s not there within the hour, check your spam folder, or email <a href="mailto:admin@getluminacredit.com">admin@getluminacredit.com</a>.</p>
+  </div>
+
   <div class="card success" id="success-card">
     <div class="check">&#9989;</div>
     <h2 id="success-title">You&rsquo;re in.</h2>
@@ -107,13 +140,90 @@
 <script>
 (function () {
   var params = new URLSearchParams(window.location.search);
+
+  var tabNew = document.getElementById("tab-new");
+  var tabReturn = document.getElementById("tab-return");
+  var formCard = document.getElementById("form-card");
+  var returnCard = document.getElementById("return-card");
+
+  function showReturn() {
+    tabReturn.classList.add("active");
+    tabNew.classList.remove("active");
+    formCard.style.display = "none";
+    returnCard.style.display = "block";
+  }
+  function showNew() {
+    tabNew.classList.add("active");
+    tabReturn.classList.remove("active");
+    returnCard.style.display = "none";
+    formCard.style.display = "block";
+  }
+  tabNew.addEventListener("click", showNew);
+  tabReturn.addEventListener("click", showReturn);
+
+  // Returning-client link: ?access=LC-XXXX-XXXX (or an LC code in ?code= / the hash)
+  var access = params.get("access") || "";
+  if (!access) {
+    var c = params.get("code") || "";
+    if (/^LC-/i.test(c)) access = c;
+  }
+  if (!access && window.location.hash) {
+    var hm = window.location.hash.match(/LC-[A-Za-z0-9]{4}-[A-Za-z0-9]{4}/i);
+    if (hm) access = hm[0];
+  }
+  if (access) {
+    document.getElementById("access_code").value = access.toUpperCase();
+    document.getElementById("return-filled-note").style.display = "block";
+    showReturn();
+  }
+
+  var returnForm = document.getElementById("return-form");
+  var returnBtn = document.getElementById("return-btn");
+  var returnErr = document.getElementById("return-error");
+  returnForm.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    returnErr.style.display = "none";
+    var payload = {
+      mode: "return",
+      email: document.getElementById("return_email").value.trim(),
+      access_code: document.getElementById("access_code").value.trim()
+    };
+    returnBtn.disabled = true;
+    returnBtn.textContent = "Pulling up your file…";
+    fetch("https://luna-live-token.netlify.app/api/door", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    }).then(function (res) {
+      return res.json().then(function (data) { return { res: res, data: data }; });
+    }).then(function (out) {
+      if (out.res.ok && out.data.ok) {
+        document.getElementById("return-success-email").textContent = payload.email;
+        formCard.style.display = "none";
+        returnCard.style.display = "none";
+        document.getElementById("return-success-card").style.display = "block";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        returnErr.textContent = (out.data && out.data.error) || "Something went wrong. Please try again.";
+        returnErr.style.display = "block";
+        returnBtn.disabled = false;
+        returnBtn.textContent = "Open My File";
+      }
+    }).catch(function () {
+      returnErr.textContent = "We could not reach your file just now. Please try again in a minute — or email admin@getluminacredit.com and we will help you directly.";
+      returnErr.style.display = "block";
+      returnBtn.disabled = false;
+      returnBtn.textContent = "Open My File";
+    });
+  });
+
   var code = params.get("invite") || params.get("code") || "";
   if (!code && window.location.hash) {
     var m = window.location.hash.match(/INV-[A-Za-z0-9]{4}-[A-Za-z0-9]{4}/i);
     if (m) code = m[0];
   }
   var codeInput = document.getElementById("invite_code");
-  if (code) {
+  if (code && /^INV-/i.test(code)) {
     codeInput.value = code.toUpperCase();
     document.getElementById("filled-note").style.display = "block";
     document.getElementById("code-hint").style.display = "none";

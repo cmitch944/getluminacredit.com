@@ -17,8 +17,24 @@
   .sub{margin:0 0 22px;color:#3c4a48}
   label{display:block;font-weight:600;margin:18px 0 6px;color:var(--teal-deep)}
   label:first-of-type{margin-top:0}
-  input[type=text],input[type=email],input[type=tel],select{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;font-size:16px;background:#fff;color:var(--ink)}
-  input:focus,select:focus{outline:2px solid var(--teal-mid);border-color:var(--teal-mid)}
+  input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;font-size:16px;background:#fff;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--teal-mid);border-color:var(--teal-mid)}
+  textarea{font-size:14px;line-height:1.5;min-height:130px;resize:vertical}
+  input[type=file]{width:100%;padding:13px 14px;border:1.5px dashed var(--teal-mid);border-radius:12px;font-size:15px;background:#f2f8f6;color:var(--ink)}
+  .steps{list-style:none;margin:0 0 6px;padding:0;counter-reset:step}
+  .steps li{position:relative;padding:14px 14px 14px 52px;border:1px solid var(--line);border-radius:12px;margin-top:10px;background:#fff}
+  .steps li .n{position:absolute;left:14px;top:13px;width:26px;height:26px;border-radius:50%;background:var(--paper);border:1.5px solid var(--line);color:var(--teal-mid);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+  .steps li.now{border-color:var(--gold);background:#fffdf4}
+  .steps li.now .n{background:var(--gold);border-color:var(--gold);color:var(--teal-deep)}
+  .steps li.done .n{background:var(--teal);border-color:var(--teal);color:#fff}
+  .steps .st{font-weight:700;color:var(--teal-deep)}
+  .steps .sd{color:#3c4a48;font-size:14.5px;margin-top:2px}
+  .steps .tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--teal-mid);background:#eafaf5;border-radius:999px;padding:2px 9px;margin-left:8px;vertical-align:2px}
+  .uploadbox{border:2px solid var(--gold);background:#fffdf4;border-radius:14px;padding:18px 16px;margin-top:16px}
+  .uploadbox h3{margin:0 0 6px;color:var(--teal-deep);font-size:19px}
+  .uploadbox ol{margin:8px 0 4px;padding-left:20px;color:#3c4a48;font-size:15px}
+  .neverpull{background:#eafaf5;border:1px solid #cfe9e1;color:var(--teal-mid);border-radius:10px;padding:10px 13px;font-size:14.5px;margin-top:14px}
+  .charcount{font-size:12.5px;color:#6a7a78;margin-top:6px;text-align:right}
   #invite_code{text-transform:uppercase;letter-spacing:.06em;font-weight:700;font-size:18px;border-color:var(--gold);background:#fffdf4}
   .hint{font-size:13.5px;color:#5a6a68;margin-top:6px}
   .filled-note{display:none;background:#eafaf5;border:1px solid #cfe9e1;color:var(--teal-mid);border-radius:10px;padding:9px 12px;font-size:14px;margin-top:8px}
@@ -120,7 +136,7 @@
 
   <div class="card" id="return-card" style="display:none">
     <h1>Welcome back.</h1>
-    <p class="sub">Enter the email you signed up with and your personal access code &mdash; it&rsquo;s in your welcome email, and it looks like LC-XXXX-XXXX. We&rsquo;ll pull up your file and email you right back with your status and your next step. That&rsquo;s also how you send us your credit report: we&rsquo;ll tell you exactly where to send it.</p>
+    <p class="sub">Enter the email you signed up with and your personal access code &mdash; it&rsquo;s in your welcome email, and it looks like LC-XXXX-XXXX. Your file opens right here: your plan, your next step, and the place to send us your credit report.</p>
 
     <form id="return-form" novalidate>
       <label for="return_email">Email</label>
@@ -136,10 +152,51 @@
     </form>
   </div>
 
-  <div class="card success" id="return-success-card">
-    <div class="check">&#9989;</div>
-    <h2>We&rsquo;ve got it.</h2>
-    <p>Your file is being pulled up now. Watch <strong id="return-success-email"></strong> &mdash; a message from us with your status and your next step is on its way shortly. If it&rsquo;s not there within the hour, check your spam folder, or email <a href="mailto:admin@getluminacredit.com">admin@getluminacredit.com</a>.</p>
+  <div class="card" id="file-card" style="display:none">
+    <h1>Your file is open.</h1>
+    <p class="sub">You&rsquo;re signed in with <strong id="file-email"></strong>. Here&rsquo;s your plan and exactly what to do next.</p>
+
+    <h2 style="color:var(--teal-deep);font-size:20px;margin:20px 0 4px">Your plan</h2>
+    <ol class="steps">
+      <li class="now"><span class="n">1</span><span class="st">Import credit report</span><span class="tag">You&rsquo;re here</span><div class="sd">Upload or paste your credit report so Lumina Credit can find the negative items and build your plan.</div></li>
+      <li><span class="n">2</span><span class="st">Review Your Next Best Move&trade;</span><div class="sd">Once your report is in, your plan rebuilds around it &mdash; start with the single move at the top.</div></li>
+    </ol>
+
+    <div class="uploadbox" id="upload-panel">
+      <h3>Send us your credit report</h3>
+      <ol>
+        <li>Get your free reports at <a href="https://www.annualcreditreport.com" target="_blank" rel="noopener">AnnualCreditReport.com</a> &mdash; the official free site &mdash; and download one bureau&rsquo;s report (PDF).</li>
+        <li>Add it below: upload the PDF, or open it, select all the text, copy it, and paste it in the box.</li>
+        <li>Tap <strong>Send My Report</strong>. We read it, find the items holding you back, draft your disputes, and build your plan.</li>
+      </ol>
+      <div class="neverpull"><strong>We never pull your credit.</strong> You bring your own report, so there&rsquo;s no inquiry and nothing touches your score.</div>
+
+      <label for="report_bureau">Which bureau is this report from?</label>
+      <select id="report_bureau">
+        <option value="Experian">Experian</option>
+        <option value="Equifax">Equifax</option>
+        <option value="TransUnion">TransUnion</option>
+        <option value="Credit report">Not sure / another source</option>
+      </select>
+
+      <label for="report_file">Upload your report (PDF or text file)</label>
+      <input type="file" id="report_file" accept=".pdf,.txt,text/plain,application/pdf">
+      <div class="hint" id="file-status">One bureau at a time works best. Have all three? Send this one, then come back and send the others the same way.</div>
+
+      <label for="report_text">Or paste your report text here</label>
+      <textarea id="report_text" placeholder="Paste the full text of your credit report here&hellip;"></textarea>
+      <div class="charcount" id="char-count"></div>
+
+      <div class="error" id="import-error"></div>
+      <button class="btn" id="import-btn" type="button">Send My Report</button>
+      <p class="fineprint">Your report goes only to your Lumina Credit file &mdash; it&rsquo;s used to build your plan and prepare your disputes, and it&rsquo;s never sold or shared. Trouble sending it? Email it to <a href="mailto:admin@getluminacredit.com">admin@getluminacredit.com</a> and we&rsquo;ll load it for you.</p>
+    </div>
+
+    <div id="import-success" style="display:none">
+      <div class="check" style="font-size:34px">&#9989;</div>
+      <h2 style="color:var(--teal-deep);margin:6px 0 8px;font-size:24px">Your report is in.</h2>
+      <p>We&rsquo;ve received your report. Here&rsquo;s what happens next: we read it, find the negative items, draft your disputes, and rebuild your plan around it. Watch <strong id="import-success-email"></strong> for your confirmation and your first move &mdash; and you can sign back in here any time to check your progress. You can close this page now.</p>
+    </div>
   </div>
 
   <div class="card success" id="success-card">
@@ -243,9 +300,12 @@
   <p class="foot">Lumina Credit &middot; A NovaStar AI Solutions platform &middot; <a href="/">getluminacredit.com</a></p>
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
 (function () {
   var params = new URLSearchParams(window.location.search);
+  var doorEmail = "";
+  var doorCode = "";
 
   var tabNew = document.getElementById("tab-new");
   var tabReturn = document.getElementById("tab-return");
@@ -307,10 +367,12 @@
       return res.json().then(function (data) { return { res: res, data: data }; });
     }).then(function (out) {
       if (out.res.ok && out.data.ok) {
-        document.getElementById("return-success-email").textContent = payload.email;
+        doorEmail = payload.email;
+        doorCode = payload.access_code;
+        document.getElementById("file-email").textContent = payload.email;
         formCard.style.display = "none";
         returnCard.style.display = "none";
-        document.getElementById("return-success-card").style.display = "block";
+        document.getElementById("file-card").style.display = "block";
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else {
         returnErr.textContent = (out.data && out.data.error) || "Something went wrong. Please try again.";
@@ -380,6 +442,136 @@
       err.style.display = "block";
       btn.disabled = false;
       btn.textContent = "Start Free — Build My Readiness";
+    });
+  });
+
+  // ===== Credit report upload (returning clients, inside their file) =====
+  var reportFile = document.getElementById("report_file");
+  var reportText = document.getElementById("report_text");
+  var fileStatus = document.getElementById("file-status");
+  var charCount = document.getElementById("char-count");
+  var importBtn = document.getElementById("import-btn");
+  var importErr = document.getElementById("import-error");
+  var MAX_REPORT = 60000;
+
+  function updateCount() {
+    var n = reportText.value.length;
+    charCount.textContent = n ? (n.toLocaleString() + " characters" + (n > MAX_REPORT ? " — too long: please send one bureau's report at a time." : "")) : "";
+  }
+  reportText.addEventListener("input", updateCount);
+
+  function setText(text, note) {
+    reportText.value = text || "";
+    updateCount();
+    if (note) fileStatus.textContent = note;
+  }
+
+  reportFile.addEventListener("change", function () {
+    var f = reportFile.files && reportFile.files[0];
+    if (!f) return;
+    var isPdf = /\.pdf$/i.test(f.name) || f.type === "application/pdf";
+    fileStatus.textContent = "Reading " + f.name + "…";
+    if (isPdf) {
+      if (typeof pdfjsLib === "undefined") {
+        fileStatus.textContent = "We couldn't open that PDF in your browser. Please open the PDF, select all the text, copy it, and paste it in the box below.";
+        return;
+      }
+      pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+      f.arrayBuffer().then(function (buf) {
+        return pdfjsLib.getDocument({ data: buf }).promise;
+      }).then(function (pdf) {
+        var pages = [];
+        var chain = Promise.resolve();
+        for (var p = 1; p <= pdf.numPages; p++) {
+          (function (pageNum) {
+            chain = chain.then(function () {
+              return pdf.getPage(pageNum).then(function (page) {
+                return page.getTextContent();
+              }).then(function (tc) {
+                var lines = {};
+                tc.items.forEach(function (it) {
+                  var y = Math.round(it.transform[5]);
+                  if (!lines[y]) lines[y] = [];
+                  lines[y].push(it.str);
+                });
+                var pageText = Object.keys(lines).sort(function (a, b) { return b - a; }).map(function (y) { return lines[y].join(" "); }).join("\n");
+                pages.push(pageText);
+              });
+            });
+          })(p);
+        }
+        return chain.then(function () { return pages.join("\n"); });
+      }).then(function (text) {
+        if (!text || text.trim().length < 40) {
+          fileStatus.textContent = "That PDF looks like scanned images — we couldn't read any text from it. Please paste the report text in the box below instead, or email the PDF to admin@getluminacredit.com and we'll load it for you.";
+          return;
+        }
+        setText(text, "Got it — we read " + text.length.toLocaleString() + " characters from " + f.name + ". Check the bureau above is right, then tap Send My Report.");
+      }).catch(function () {
+        fileStatus.textContent = "We couldn't read that PDF in your browser. Please open the PDF, select all the text, copy it, and paste it in the box below.";
+      });
+    } else {
+      var reader = new FileReader();
+      reader.onload = function () {
+        setText(String(reader.result || ""), "Got it — we loaded " + f.name + ". Check the bureau above is right, then tap Send My Report.");
+      };
+      reader.onerror = function () {
+        fileStatus.textContent = "We couldn't read that file. Please paste the report text in the box below instead.";
+      };
+      reader.readAsText(f);
+    }
+  });
+
+  importBtn.addEventListener("click", function () {
+    importErr.style.display = "none";
+    var text = reportText.value;
+    if (!doorEmail || !doorCode) {
+      importErr.textContent = "Please sign in again above, then send your report.";
+      importErr.style.display = "block";
+      return;
+    }
+    if (text.trim().length < 40) {
+      importErr.textContent = "Please upload your report PDF or paste the report text first — then tap Send My Report.";
+      importErr.style.display = "block";
+      return;
+    }
+    if (text.length > MAX_REPORT) {
+      importErr.textContent = "That report is too long to send in one go. Please send one bureau's report at a time — Experian, Equifax, or TransUnion separately.";
+      importErr.style.display = "block";
+      return;
+    }
+    var bureau = document.getElementById("report_bureau").value;
+    importBtn.disabled = true;
+    importBtn.textContent = "Sending your report…";
+    fetch("https://luna-live-token.netlify.app/api/door", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        mode: "import",
+        email: doorEmail,
+        access_code: doorCode,
+        source_name: bureau === "Credit report" ? "Credit report" : ("Credit report — " + bureau),
+        report_text: text
+      })
+    }).then(function (res) {
+      return res.json().then(function (data) { return { res: res, data: data }; });
+    }).then(function (out) {
+      if (out.res.ok && out.data.ok) {
+        document.getElementById("import-success-email").textContent = doorEmail;
+        document.getElementById("upload-panel").style.display = "none";
+        document.getElementById("import-success").style.display = "block";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        importErr.textContent = (out.data && out.data.error) || "Something went wrong. Please try again.";
+        importErr.style.display = "block";
+        importBtn.disabled = false;
+        importBtn.textContent = "Send My Report";
+      }
+    }).catch(function () {
+      importErr.textContent = "We could not send your report just now. Please try again in a minute — or email it to admin@getluminacredit.com and we will load it for you.";
+      importErr.style.display = "block";
+      importBtn.disabled = false;
+      importBtn.textContent = "Send My Report";
     });
   });
 })();

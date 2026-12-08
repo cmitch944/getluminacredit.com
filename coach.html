@@ -116,16 +116,35 @@
 
 <script>
 (function(){
+  var frame = document.getElementById("coach-frame");
+  var fallback = document.getElementById("coach-fallback");
+  function showFallback(){ fallback.style.display = "block"; }
+  function briefToB64url(obj){
+    var bytes = new TextEncoder().encode(JSON.stringify(obj));
+    var bin = "";
+    for (var i = 0; i < bytes.length; i++) { bin += String.fromCharCode(bytes[i]); }
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
   try {
-    var b = new URLSearchParams(location.search).get("b");
-    var frame = document.getElementById("coach-frame");
+    var params = new URLSearchParams(location.search);
+    var b = params.get("b");
     if (b) {
       frame.src = "https://luna-live-token.netlify.app/widget-coach.html?b=" + encodeURIComponent(b);
+      return;
+    }
+    var c = params.get("c");
+    if (c && /^[A-Za-z0-9-]+$/.test(c)) {
+      fetch("https://getluminacredit.com/briefs/" + c + ".json", { cache: "no-store" })
+        .then(function(r){ if (!r.ok) { throw new Error("brief not found"); } return r.json(); })
+        .then(function(brief){
+          frame.src = "https://luna-live-token.netlify.app/widget-coach.html?b=" + encodeURIComponent(briefToB64url(brief));
+        })
+        .catch(function(){ showFallback(); });
     } else {
-      document.getElementById("coach-fallback").style.display = "block";
+      showFallback();
     }
   } catch (e) {
-    document.getElementById("coach-fallback").style.display = "block";
+    showFallback();
   }
 })();
 </script>

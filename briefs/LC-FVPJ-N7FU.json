@@ -1,0 +1,17 @@
+{
+  "first_name": "Maryam",
+  "stage": "Report In",
+  "luminascore_band": "Foundation",
+  "bureaus_received": [
+    "Experian"
+  ],
+  "bureaus_missing": [
+    "Equifax",
+    "TransUnion"
+  ],
+  "letters_waiting_to_mail": 12,
+  "letters_in_window": 0,
+  "next_step": "Make the card paydown at the top of your plan",
+  "plan_done": 0,
+  "plan_total": 18
+}

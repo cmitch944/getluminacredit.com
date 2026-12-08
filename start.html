@@ -328,8 +328,8 @@
   tabNew.addEventListener("click", showNew);
   tabReturn.addEventListener("click", showReturn);
 
-  // Returning-client link: ?access=LC-XXXX-XXXX (or an LC code in ?code= / the hash)
-  var access = params.get("access") || "";
+  // Returning-client link: ?access=LC-XXXX-XXXX (or an LC code in ?code= / ?c= / the hash)
+  var access = params.get("c") || params.get("access") || "";
   if (!access) {
     var c = params.get("code") || "";
     if (/^LC-/i.test(c)) access = c;
@@ -338,9 +338,19 @@
     var hm = window.location.hash.match(/LC-[A-Za-z0-9]{4}-[A-Za-z0-9]{4}/i);
     if (hm) access = hm[0];
   }
+  access = access.replace(/[^A-Za-z0-9-]/g, "").toUpperCase();
   if (access) {
-    document.getElementById("access_code").value = access.toUpperCase();
+    document.getElementById("access_code").value = access;
     document.getElementById("return-filled-note").style.display = "block";
+    showReturn();
+  }
+
+  // Personal return link: ?e=<email> pre-fills the returning-client email.
+  // When a valid code arrived with it, the form submits itself further
+  // below — a return visit is one tap, no typing.
+  var linkEmail = (params.get("e") || "").trim().toLowerCase().replace(/[^a-z0-9@.!#$%&'*+\/=?^_`{|}~-]/g, "").slice(0, 160);
+  if (linkEmail) {
+    document.getElementById("return_email").value = linkEmail;
     showReturn();
   }
 
@@ -388,6 +398,18 @@
       returnBtn.textContent = "Open My File";
     });
   });
+
+  // One-tap return: the personal link carried both the email and the code,
+  // so send the same submission the "Open My File" button sends — the file
+  // view opens on its own, nothing to type, nothing to tap.
+  var autoCode = document.getElementById("access_code").value.trim();
+  if (linkEmail && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(linkEmail) && /^LC-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(autoCode)) {
+    if (returnForm.requestSubmit) {
+      returnForm.requestSubmit();
+    } else {
+      returnForm.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+    }
+  }
 
   var code = params.get("invite") || params.get("code") || "";
   if (!code && window.location.hash) {

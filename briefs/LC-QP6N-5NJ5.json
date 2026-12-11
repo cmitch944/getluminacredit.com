@@ -1,0 +1,17 @@
+{
+  "first_name": "Sherrie",
+  "stage": "Report In",
+  "luminascore_band": "Building",
+  "bureaus_received": [
+    "TransUnion"
+  ],
+  "bureaus_missing": [
+    "Experian",
+    "Equifax"
+  ],
+  "letters_waiting_to_mail": 5,
+  "letters_in_window": 0,
+  "next_step": "Pay $312 to CAPITAL ONE by Dec 12",
+  "plan_done": 0,
+  "plan_total": 10
+}
